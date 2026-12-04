@@ -1,0 +1,18 @@
+[
+  {
+    "pregunta": "¿Necesito registrarme para buscar actividades?",
+    "respuesta": "No, podés buscar actividades sin registrarte. Si encontrás una propuesta que te interesa, sí vas a necesitar contactar a la institución para confirmar vacantes, horarios y requisitos."
+  },
+  {
+    "pregunta": "¿Cómo sé si una actividad es confiable?",
+    "respuesta": "Todas las actividades vienen de instituciones conveniadas. Si tenés dudas, podés revisar la información de la institución, el costo, el horario y la ubicación antes de contactarlos."
+  },
+  {
+    "pregunta": "¿Puedo buscar actividades para otra persona?",
+    "respuesta": "Sí, podés buscar para un familiar, amigo o acompañante. Te recomendamos compartir la información con esa persona antes de contactar a la institución para asegurarte de que la actividad sea adecuada para sus intereses y necesidades."
+  },
+  {
+    "pregunta": "¿Puedo sumar mi institución al directorio?",
+    "respuesta": "Sí, podés sumar tu institución desde la sección correspondiente del sitio. Luego de completar la información, el equipo de Astur revisará la propuesta para publicarla en el directorio."
+  }
+]
