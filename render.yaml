@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: nexar-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: SITE_URL
+        value: https://snow-say-06066295.figma.site
+      - key: EMAIL_CONTACTO
+        value: contacto@astur.org.uy

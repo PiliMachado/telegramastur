@@ -67,6 +67,19 @@ node --experimental-strip-types scripts/actualizar_datos.mts
 
 El link a la web y el mail de contacto se cambian en `.env` (`SITE_URL` y `EMAIL_CONTACTO`).
 
-## 4. Dejarlo prendido 24/7
+## 4. Dejarlo prendido 24/7 en Render (gratis)
 
-En la compu funciona mientras esté prendida y con el bot corriendo. Para que ande siempre hay que subirlo a un servidor; ese es el próximo paso.
+El bot se sube a [Render](https://render.com) con el plan gratis. Ahí corre en modo *webhook*: Telegram le avisa al servidor cada vez que alguien escribe. El plan gratis se duerme si pasan 15 minutos sin mensajes, y el primer mensaje después de eso lo despierta: **esa primera respuesta puede tardar alrededor de un minuto**; las siguientes son inmediatas. (Si eso molesta, el plan pago de Render no se duerme.)
+
+1. Entrá a [render.com](https://render.com) y creá una cuenta con **Sign in with GitHub**.
+2. Arriba a la derecha: **New → Blueprint**.
+3. Conectá tu GitHub si te lo pide y elegí el repo **telegramastur**. Render lee el archivo `render.yaml` y arma todo solo.
+4. Te va a pedir **TELEGRAM_TOKEN**: pegá el token de BotFather. Tocá **Deploy Blueprint** (o **Apply**).
+5. Esperá a que el servicio diga **Live** (unos minutos). En **Logs** tiene que aparecer `Bot de NEXAR en modo webhook con 56 actividades`.
+6. Abrí el bot en Telegram y escribile. Listo.
+
+**Importante:** cuando el bot ya está en Render, **no lo corras también en tu compu**. Al prenderlo en la compu, Telegram deja de mandarle los mensajes a Render. Si te pasa, en Render tocá **Manual Deploy → Restart service** y vuelve a quedar bien.
+
+**Para actualizar el bot** (cambiar actividades, textos, etc.): hacé el cambio, subilo a GitHub (`git push`) y Render lo vuelve a publicar solo.
+
+El link a la web y el mail se cambian en Render, en **Environment** (`SITE_URL` y `EMAIL_CONTACTO`).

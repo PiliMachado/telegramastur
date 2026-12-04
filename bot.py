@@ -4,6 +4,7 @@ Ayuda a encontrar actividades para personas mayores en Montevideo
 y responde preguntas frecuentes. Los datos están en la carpeta data/.
 """
 
+import hashlib
 import html
 import json
 import logging
@@ -343,7 +344,10 @@ def main() -> None:
     token = os.environ.get("TELEGRAM_TOKEN")
     if not token:
         raise SystemExit("Falta TELEGRAM_TOKEN. Copiá .env.example a .env y pegá el token de BotFather.")
-    app = Application.builder().token(token).build()
+    builder = Application.builder().token(token)
+    if os.environ.get("TELEGRAM_API_URL"):  # solo para pruebas
+        builder = builder.base_url(os.environ["TELEGRAM_API_URL"])
+    app = builder.build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("ayuda", ayuda))
     app.add_handler(CommandHandler("help", ayuda))
@@ -352,8 +356,25 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(botones))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, texto_libre))
     app.add_error_handler(error)
-    log.info("Bot de NEXAR andando con %d actividades. Ctrl+C para frenar.", len(ACTIVIDADES))
-    app.run_polling(allowed_updates=Update.ALL_TYPES)
+    # En Render se usa webhook: Telegram le avisa al servidor cada vez que llega un mensaje
+    # (así el plan gratis, que se duerme sin tráfico, se despierta solo).
+    # En la compu, sin URL pública, se usa polling.
+    url_publica = os.environ.get("WEBHOOK_URL") or os.environ.get("RENDER_EXTERNAL_URL")
+    if url_publica:
+        ruta = "telegram"
+        log.info("Bot de NEXAR en modo webhook con %d actividades.", len(ACTIVIDADES))
+        app.run_webhook(
+            listen="0.0.0.0",
+            port=int(os.environ.get("PORT", "10000")),
+            url_path=ruta,
+            webhook_url=f"{url_publica.rstrip('/')}/{ruta}",
+            # Clave para verificar que los avisos vienen de Telegram (derivada del token)
+            secret_token=hashlib.sha256(token.encode()).hexdigest()[:48],
+            allowed_updates=Update.ALL_TYPES,
+        )
+    else:
+        log.info("Bot de NEXAR andando con %d actividades. Ctrl+C para frenar.", len(ACTIVIDADES))
+        app.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
 if __name__ == "__main__":
